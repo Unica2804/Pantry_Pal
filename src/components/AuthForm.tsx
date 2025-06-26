@@ -1,9 +1,13 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ChefHat, Mail, Lock, User, Eye, EyeOff, AlertCircle } from 'lucide-react';
+import { ChefHat, Mail, Lock, User, Eye, EyeOff, AlertCircle, ArrowLeft } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
-const AuthForm: React.FC = () => {
+interface AuthFormProps {
+  onBack?: () => void;
+}
+
+const AuthForm: React.FC<AuthFormProps> = ({ onBack }) => {
   const [isSignUp, setIsSignUp] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -52,25 +56,47 @@ const AuthForm: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50 px-4">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-900 via-slate-900 to-indigo-900 px-4 relative overflow-hidden">
+      {/* Ambient Background Effects */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-20 left-10 w-96 h-96 bg-emerald-500/8 rounded-full blur-3xl animate-pulse"></div>
+        <div className="absolute bottom-20 right-10 w-80 h-80 bg-violet-500/8 rounded-full blur-3xl animate-pulse delay-1000"></div>
+        <div className="absolute top-1/2 left-1/4 w-64 h-64 bg-cyan-500/8 rounded-full blur-3xl animate-pulse delay-2000"></div>
+        <div className="absolute top-1/3 right-1/3 w-72 h-72 bg-indigo-500/6 rounded-full blur-3xl animate-pulse delay-3000"></div>
+      </div>
+
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
-        className="w-full max-w-md"
+        className="w-full max-w-md relative z-10"
       >
+        {/* Back Button */}
+        {onBack && (
+          <motion.button
+            onClick={onBack}
+            className="flex items-center gap-2 text-emerald-400 hover:text-emerald-300 font-medium mb-6 transition-colors"
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.2 }}
+          >
+            <ArrowLeft className="w-5 h-5" />
+            Back to Home
+          </motion.button>
+        )}
+
         {/* Logo and Title */}
         <div className="text-center mb-8">
           <motion.div
             initial={{ scale: 0.8 }}
             animate={{ scale: 1 }}
             transition={{ duration: 0.5 }}
-            className="bg-emerald-600 p-4 rounded-full w-20 h-20 mx-auto mb-4 shadow-lg"
+            className="bg-gradient-to-br from-emerald-500 to-teal-600 p-4 rounded-full w-20 h-20 mx-auto mb-4 shadow-lg shadow-emerald-500/20"
           >
             <ChefHat className="w-12 h-12 text-white" />
           </motion.div>
-          <h1 className="text-3xl font-bold text-gray-800 mb-2">Pantry Pal</h1>
-          <p className="text-gray-600">
+          <h1 className="text-3xl font-bold text-white mb-2">Pantry Pal</h1>
+          <p className="text-slate-400">
             {isSignUp ? 'Create your account to get started' : 'Welcome back! Sign in to continue'}
           </p>
         </div>
@@ -78,7 +104,7 @@ const AuthForm: React.FC = () => {
         {/* Auth Form */}
         <motion.div
           layout
-          className="bg-white rounded-2xl shadow-xl p-8 border border-emerald-100"
+          className="bg-slate-800/40 backdrop-blur-md rounded-2xl shadow-xl p-8 border border-slate-700/50"
         >
           <form onSubmit={handleSubmit} className="space-y-6">
             {/* Full Name Field (Sign Up Only) */}
@@ -92,17 +118,17 @@ const AuthForm: React.FC = () => {
               transition={{ duration: 0.3 }}
               className="overflow-hidden"
             >
-              <label htmlFor="fullName" className="block text-sm font-medium text-gray-700 mb-2">
+              <label htmlFor="fullName" className="block text-sm font-medium text-slate-300 mb-2">
                 Full Name
               </label>
               <div className="relative">
-                <User className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
+                <User className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-500 w-5 h-5" />
                 <input
                   id="fullName"
                   type="text"
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
-                  className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-colors"
+                  className="w-full pl-10 pr-4 py-3 bg-slate-700/40 border border-slate-600/50 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-colors text-white placeholder-slate-400"
                   placeholder="Enter your full name"
                   required={isSignUp}
                 />
@@ -111,17 +137,17 @@ const AuthForm: React.FC = () => {
 
             {/* Email Field */}
             <div>
-              <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
+              <label htmlFor="email" className="block text-sm font-medium text-slate-300 mb-2">
                 Email Address
               </label>
               <div className="relative">
-                <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
+                <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-500 w-5 h-5" />
                 <input
                   id="email"
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-colors"
+                  className="w-full pl-10 pr-4 py-3 bg-slate-700/40 border border-slate-600/50 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-colors text-white placeholder-slate-400"
                   placeholder="Enter your email"
                   required
                 />
@@ -130,17 +156,17 @@ const AuthForm: React.FC = () => {
 
             {/* Password Field */}
             <div>
-              <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-2">
+              <label htmlFor="password" className="block text-sm font-medium text-slate-300 mb-2">
                 Password
               </label>
               <div className="relative">
-                <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
+                <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-500 w-5 h-5" />
                 <input
                   id="password"
                   type={showPassword ? 'text' : 'password'}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full pl-10 pr-12 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-colors"
+                  className="w-full pl-10 pr-12 py-3 bg-slate-700/40 border border-slate-600/50 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-colors text-white placeholder-slate-400"
                   placeholder="Enter your password"
                   required
                   minLength={6}
@@ -148,13 +174,13 @@ const AuthForm: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                  className="absolute right-3 top-1/2 transform -translate-y-1/2 text-slate-500 hover:text-slate-300"
                 >
                   {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
                 </button>
               </div>
               {isSignUp && (
-                <p className="text-xs text-gray-500 mt-1">Password must be at least 6 characters long</p>
+                <p className="text-xs text-slate-500 mt-1">Password must be at least 6 characters long</p>
               )}
             </div>
 
@@ -163,10 +189,10 @@ const AuthForm: React.FC = () => {
               <motion.div
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="bg-red-50 border border-red-200 rounded-lg p-3 flex items-center gap-2"
+                className="bg-red-500/15 border border-red-500/25 rounded-lg p-3 flex items-center gap-2"
               >
-                <AlertCircle className="w-4 h-4 text-red-600 flex-shrink-0" />
-                <p className="text-red-700 text-sm">{error}</p>
+                <AlertCircle className="w-4 h-4 text-red-400 flex-shrink-0" />
+                <p className="text-red-300 text-sm">{error}</p>
               </motion.div>
             )}
 
@@ -174,7 +200,7 @@ const AuthForm: React.FC = () => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 disabled:from-gray-400 disabled:to-gray-500 text-white py-3 px-4 rounded-lg font-medium transition-all duration-200 transform hover:-translate-y-0.5 disabled:transform-none disabled:cursor-not-allowed"
+              className="w-full bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 disabled:from-slate-600 disabled:to-slate-700 text-white py-3 px-4 rounded-lg font-medium transition-all duration-200 transform hover:-translate-y-0.5 disabled:transform-none disabled:cursor-not-allowed shadow-lg shadow-emerald-500/20 hover:shadow-emerald-500/30"
             >
               {loading ? (
                 <div className="flex items-center justify-center gap-2">
@@ -189,12 +215,12 @@ const AuthForm: React.FC = () => {
 
           {/* Toggle Mode */}
           <div className="mt-6 text-center">
-            <p className="text-gray-600">
+            <p className="text-slate-400">
               {isSignUp ? 'Already have an account?' : "Don't have an account?"}
               <button
                 type="button"
                 onClick={toggleMode}
-                className="ml-2 text-emerald-600 hover:text-emerald-700 font-medium transition-colors"
+                className="ml-2 text-emerald-400 hover:text-emerald-300 font-medium transition-colors"
               >
                 {isSignUp ? 'Sign In' : 'Sign Up'}
               </button>
@@ -203,7 +229,7 @@ const AuthForm: React.FC = () => {
         </motion.div>
 
         {/* Footer */}
-        <p className="text-center text-gray-500 text-sm mt-6">
+        <p className="text-center text-slate-500 text-sm mt-6">
           By continuing, you agree to our Terms of Service and Privacy Policy
         </p>
       </motion.div>

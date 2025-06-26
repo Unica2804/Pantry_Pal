@@ -157,15 +157,23 @@ const PantryPalContent: React.FC<PantryPalContentProps> = ({ setCurrentView, onN
   }, [user]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-gradient-to-br from-gray-50 to-emerald-50 relative overflow-hidden">
+    <div className="min-h-screen flex flex-col bg-gradient-to-br from-slate-900 via-gray-900 to-slate-900 relative overflow-hidden">
+      {/* Ambient Background Effects */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-20 left-10 w-96 h-96 bg-emerald-500/8 rounded-full blur-3xl animate-pulse"></div>
+        <div className="absolute bottom-20 right-10 w-80 h-80 bg-violet-500/8 rounded-full blur-3xl animate-pulse delay-1000"></div>
+        <div className="absolute top-1/2 left-1/4 w-64 h-64 bg-cyan-500/8 rounded-full blur-3xl animate-pulse delay-2000"></div>
+        <div className="absolute top-1/3 right-1/3 w-72 h-72 bg-orange-500/6 rounded-full blur-3xl animate-pulse delay-3000"></div>
+      </div>
+
       {/* User Menu */}
       <div className="absolute top-4 right-4 z-40">
         <div className="relative">
           <button
             onClick={() => setShowUserMenu(!showUserMenu)}
-            className="bg-white rounded-full p-3 shadow-lg hover:shadow-xl transition-all duration-200 border border-emerald-100"
+            className="bg-slate-800/60 backdrop-blur-sm rounded-full p-3 shadow-lg shadow-slate-900/30 hover:shadow-xl transition-all duration-200 border border-slate-700/50 hover:border-emerald-500/40"
           >
-            <User className="w-5 h-5 text-emerald-600" />
+            <User className="w-5 h-5 text-emerald-400" />
           </button>
           
           <AnimatePresence>
@@ -175,24 +183,24 @@ const PantryPalContent: React.FC<PantryPalContentProps> = ({ setCurrentView, onN
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95, y: -10 }}
                 transition={{ duration: 0.2 }}
-                className="absolute right-0 mt-2 w-64 bg-white rounded-xl shadow-xl border border-gray-200 py-2"
+                className="absolute right-0 mt-2 w-64 bg-slate-800/80 backdrop-blur-md rounded-xl shadow-xl border border-slate-700/50 py-2"
               >
-                <div className="px-4 py-3 border-b border-gray-100">
-                  <p className="text-sm font-medium text-gray-800">
+                <div className="px-4 py-3 border-b border-slate-700/50">
+                  <p className="text-sm font-medium text-white">
                     {profile?.full_name || 'User'}
                   </p>
-                  <p className="text-xs text-gray-500">{user?.email}</p>
+                  <p className="text-xs text-slate-400">{user?.email}</p>
                 </div>
                 <button
                   onClick={onNavigateToBookmarks}
-                  className="w-full px-4 py-2 text-left text-sm text-emerald-700 hover:bg-emerald-50 flex items-center gap-2 transition-colors border-b border-gray-100"
+                  className="w-full px-4 py-2 text-left text-sm text-emerald-400 hover:bg-slate-700/50 flex items-center gap-2 transition-colors border-b border-slate-700/50"
                 >
                   <User className="w-4 h-4" />
                   My Bookmarks
                 </button>
                 <button
                   onClick={handleSignOut}
-                  className="w-full px-4 py-2 text-left text-sm text-red-600 hover:bg-red-50 flex items-center gap-2 transition-colors"
+                  className="w-full px-4 py-2 text-left text-sm text-red-400 hover:bg-slate-700/50 flex items-center gap-2 transition-colors"
                 >
                   <LogOut className="w-4 h-4" />
                   Sign Out
@@ -204,7 +212,7 @@ const PantryPalContent: React.FC<PantryPalContentProps> = ({ setCurrentView, onN
       </div>
 
       <Header />
-      <main className="flex-grow container mx-auto px-4 py-8">
+      <main className="flex-grow container mx-auto px-4 py-8 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           animate={{ opacity: 1, y: 0 }}
@@ -223,8 +231,8 @@ const PantryPalContent: React.FC<PantryPalContentProps> = ({ setCurrentView, onN
         )}
 
         {error && (
-          <div className="bg-red-50 border border-red-200 rounded-xl p-6 mb-8">
-            <div className="flex items-center gap-2 text-red-700 mb-2">
+          <div className="bg-red-500/15 border border-red-500/25 rounded-xl p-6 mb-8 backdrop-blur-sm">
+            <div className="flex items-center gap-2 text-red-300 mb-2">
               <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
                 <path
                   fillRule="evenodd"
@@ -234,15 +242,15 @@ const PantryPalContent: React.FC<PantryPalContentProps> = ({ setCurrentView, onN
               </svg>
               <span className="font-medium">Error</span>
             </div>
-            <p className="text-red-600">{error}</p>
+            <p className="text-red-300">{error}</p>
           </div>
         )}
       </main>
 
-      <footer className="bg-gray-800 text-white py-8">
+      <footer className="bg-gray-900 text-white py-8 border-t border-slate-800/50 relative z-10">
         <div className="container mx-auto px-4 text-center">
-          <p className="text-gray-300">
-            &copy; 2025 Pantry Pal. Make the most of what you have - no waste, no shopping trips!
+          <p className="text-slate-400">
+            &copy; 2025 Pantry Pal. Make the Most of What You Have – Smarter Meals, Less Waste!
           </p>
         </div>
       </footer>
@@ -257,9 +265,9 @@ const PantryPalContent: React.FC<PantryPalContentProps> = ({ setCurrentView, onN
             transition={{ type: 'spring', stiffness: 70, damping: 15 }}
             className="fixed inset-0 z-50 flex items-center justify-center backdrop-blur-sm px-4"
           >
-            <div className="bg-white rounded-3xl shadow-2xl p-8 max-w-5xl w-full max-h-[90vh] overflow-y-auto border border-emerald-200 relative">
+            <div className="bg-slate-800/80 backdrop-blur-md rounded-3xl shadow-2xl p-8 max-w-5xl w-full max-h-[90vh] overflow-y-auto border border-slate-700/50 relative">
               <button
-                className="absolute top-4 right-4 text-gray-500 hover:text-gray-700"
+                className="absolute top-4 right-4 text-slate-400 hover:text-white"
                 onClick={() => setShowOverlay(false)}
               >
                 <X className="w-6 h-6" />
