@@ -1,6 +1,5 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Zap } from 'lucide-react';
 
 const BoltBadge: React.FC = () => {
   return (
@@ -14,24 +13,31 @@ const BoltBadge: React.FC = () => {
         href="https://bolt.new"
         target="_blank"
         rel="noopener noreferrer"
-        className="group flex items-center gap-2 bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700 text-white px-3 py-2 rounded-full shadow-lg shadow-violet-500/25 hover:shadow-violet-500/40 transition-all duration-300 text-sm font-medium border border-violet-500/30 backdrop-blur-sm"
+        className="group block"
         whileHover={{ scale: 1.05, y: -2 }}
         whileTap={{ scale: 0.95 }}
       >
         <motion.div
-          animate={{ rotate: [0, 10, -10, 0] }}
-          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-          className="bg-white/20 p-1 rounded-full"
+          className="relative"
+          animate={{ rotate: [0, 2, -2, 0] }}
+          transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
         >
-          <Zap className="w-3 h-3 text-yellow-300" fill="currentColor" />
+          <img
+            src="/white_circle_360x360.png"
+            alt="Powered by bolt.new"
+            className="w-16 h-16 sm:w-20 sm:h-20 drop-shadow-lg hover:drop-shadow-xl transition-all duration-300 filter hover:brightness-110"
+          />
+          
+          {/* Subtle glow effect on hover */}
+          <div className="absolute inset-0 rounded-full bg-gradient-to-r from-violet-500/20 to-purple-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 blur-sm -z-10 scale-110" />
+          
+          {/* Animated pulse ring */}
+          <motion.div
+            className="absolute inset-0 rounded-full border-2 border-violet-400/30"
+            animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0, 0.3] }}
+            transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+          />
         </motion.div>
-        <span className="hidden sm:inline">Built with</span>
-        <span className="font-bold">bolt.new</span>
-        <motion.div
-          className="w-1 h-1 bg-green-400 rounded-full"
-          animate={{ scale: [1, 1.5, 1], opacity: [1, 0.5, 1] }}
-          transition={{ duration: 2, repeat: Infinity }}
-        />
       </motion.a>
     </motion.div>
   );
