@@ -3,6 +3,7 @@ import { useAuth } from '../context/AuthContext';
 import { fetchBookmarkedRecipes } from '../lib/supabase';
 import { Recipe, BookmarkedRecipe } from '../types';
 import RecipeGrid from './RecipeGrid';
+import BoltBadge from './BoltBadge';
 import { Heart, ArrowLeft } from 'lucide-react';
 
 interface BookmarkedRecipesPageProps {
@@ -79,6 +80,9 @@ const BookmarkedRecipesPage: React.FC<BookmarkedRecipesPageProps> = ({ setCurren
           bookmarkedRecipeIds={recipes.map(r => r.id)}
         />
       </div>
+
+      {/* Bolt.new Badge */}
+      <BoltBadge />
     </div>
   );
 };

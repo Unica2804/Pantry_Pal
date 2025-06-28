@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ChefHat, Mail, Lock, User, Eye, EyeOff, AlertCircle, ArrowLeft } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import BoltBadge from './BoltBadge';
 
 interface AuthFormProps {
   onBack?: () => void;
@@ -235,6 +236,9 @@ const AuthForm: React.FC<AuthFormProps> = ({ onBack }) => {
           By continuing, you agree to our Terms of Service and Privacy Policy
         </p>
       </motion.div>
+
+      {/* Bolt.new Badge */}
+      <BoltBadge />
     </div>
   );
 };

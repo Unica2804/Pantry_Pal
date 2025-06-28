@@ -5,6 +5,7 @@ import Header from './Header';
 import IngredientInput from './IngredientInput';
 import FilterPanel from './FilterPanel';
 import RecipeGrid from './RecipeGrid';
+import BoltBadge from './BoltBadge';
 import { FilterOptions, Recipe } from '../types';
 import { useAuth } from '../context/AuthContext';
 import { fetchBookmarkedRecipeIds, addBookmark, removeBookmark } from '../lib/supabase';
@@ -293,6 +294,9 @@ const PantryPalContent: React.FC<PantryPalContentProps> = ({ setCurrentView, onN
           onClick={() => setShowUserMenu(false)}
         />
       )}
+
+      {/* Bolt.new Badge */}
+      <BoltBadge />
     </div>
   );
 };

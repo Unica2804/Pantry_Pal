@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { ChefHat, ArrowRight, Lightbulb, Search, Heart, Sparkles, Users, Clock } from 'lucide-react';
+import BoltBadge from './BoltBadge';
 
 interface LandingPageProps {
   onGetStarted: () => void;
@@ -335,6 +336,9 @@ const LandingPage: React.FC<LandingPageProps> = ({ onGetStarted, onAuthClick }) 
           </motion.div>
         </div>
       </motion.main>
+
+      {/* Bolt.new Badge */}
+      <BoltBadge />
     </div>
   );
 };
