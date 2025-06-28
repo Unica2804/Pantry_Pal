@@ -147,8 +147,8 @@ const LandingPage: React.FC<LandingPageProps> = ({ onGetStarted, onAuthClick }) 
                 variants={itemVariants}
                 className="text-sm sm:text-base md:text-lg lg:text-xl text-slate-300 leading-relaxed"
               >
-                Turn your available ingredients into meal possibilities. Our smart recipe matcher finds the best-fitting dishes from your kitchen and lets you know what else you might need—so you can cook smarter, waste less, and discover more.
-              </p>
+                {`Turn your available ingredients into meal possibilities. Our smart recipe matcher finds the best-fitting dishes from your kitchen and lets you know what else you might need—so you can cook smarter, waste less, and discover more.`}
+              </motion.p>
             </div>
 
             {/* Features Grid */}
