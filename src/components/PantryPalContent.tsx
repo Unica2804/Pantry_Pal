@@ -160,10 +160,10 @@ const PantryPalContent: React.FC<PantryPalContentProps> = ({ setCurrentView, onN
     <div className="min-h-screen flex flex-col bg-gradient-to-br from-slate-900 via-gray-900 to-slate-900 relative overflow-hidden">
       {/* Ambient Background Effects */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-10 sm:top-20 left-5 sm:left-10 w-48 sm:w-96 h-48 sm:h-96 bg-emerald-500/8 rounded-full blur-3xl animate-pulse"></div>
-        <div className="absolute bottom-10 sm:bottom-20 right-5 sm:right-10 w-40 sm:w-80 h-40 sm:h-80 bg-violet-500/8 rounded-full blur-3xl animate-pulse delay-1000"></div>
-        <div className="absolute top-1/2 left-1/4 w-32 sm:w-64 h-32 sm:h-64 bg-cyan-500/8 rounded-full blur-3xl animate-pulse delay-2000"></div>
-        <div className="absolute top-1/3 right-1/3 w-36 sm:w-72 h-36 sm:h-72 bg-orange-500/6 rounded-full blur-3xl animate-pulse delay-3000"></div>
+        <div className="absolute top-10 sm:top-20 left-5 sm:left-10 w-32 sm:w-48 md:w-96 h-32 sm:h-48 md:h-96 bg-emerald-500/8 rounded-full blur-3xl animate-pulse"></div>
+        <div className="absolute bottom-10 sm:bottom-20 right-5 sm:right-10 w-28 sm:w-40 md:w-80 h-28 sm:h-40 md:h-80 bg-violet-500/8 rounded-full blur-3xl animate-pulse delay-1000"></div>
+        <div className="absolute top-1/2 left-1/4 w-24 sm:w-32 md:w-64 h-24 sm:h-32 md:h-64 bg-cyan-500/8 rounded-full blur-3xl animate-pulse delay-2000"></div>
+        <div className="absolute top-1/3 right-1/3 w-28 sm:w-36 md:w-72 h-28 sm:h-36 md:h-72 bg-orange-500/6 rounded-full blur-3xl animate-pulse delay-3000"></div>
       </div>
 
       {/* User Menu */}
@@ -171,7 +171,7 @@ const PantryPalContent: React.FC<PantryPalContentProps> = ({ setCurrentView, onN
         <div className="relative">
           <button
             onClick={() => setShowUserMenu(!showUserMenu)}
-            className="bg-slate-800/60 backdrop-blur-sm rounded-full p-2 sm:p-3 shadow-lg shadow-slate-900/30 hover:shadow-xl transition-all duration-200 border border-slate-700/50 hover:border-emerald-500/40"
+            className="bg-slate-800/60 backdrop-blur-sm rounded-full p-2 sm:p-3 shadow-lg shadow-slate-900/30 hover:shadow-xl transition-all duration-200 border border-slate-700/50 hover:border-emerald-500/40 min-w-[40px] min-h-[40px] sm:min-w-[48px] sm:min-h-[48px] flex items-center justify-center"
           >
             <User className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-400" />
           </button>
@@ -231,7 +231,7 @@ const PantryPalContent: React.FC<PantryPalContentProps> = ({ setCurrentView, onN
         )}
 
         {error && (
-          <div className="bg-red-500/15 border border-red-500/25 rounded-xl p-4 sm:p-6 mb-6 sm:mb-8 backdrop-blur-sm mx-4 sm:mx-0">
+          <div className="bg-red-500/15 border border-red-500/25 rounded-xl p-4 sm:p-6 mb-6 sm:mb-8 backdrop-blur-sm mx-2 sm:mx-4 md:mx-0">
             <div className="flex items-center gap-2 text-red-300 mb-2">
               <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="currentColor" viewBox="0 0 20 20">
                 <path
@@ -242,7 +242,7 @@ const PantryPalContent: React.FC<PantryPalContentProps> = ({ setCurrentView, onN
               </svg>
               <span className="font-medium text-sm sm:text-base">Error</span>
             </div>
-            <p className="text-red-300 text-sm sm:text-base">{error}</p>
+            <p className="text-red-300 text-sm sm:text-base break-words">{error}</p>
           </div>
         )}
       </main>
@@ -265,9 +265,9 @@ const PantryPalContent: React.FC<PantryPalContentProps> = ({ setCurrentView, onN
             transition={{ type: 'spring', stiffness: 70, damping: 15 }}
             className="fixed inset-0 z-50 flex items-center justify-center backdrop-blur-sm p-2 sm:p-4"
           >
-            <div className="bg-slate-800/80 backdrop-blur-md rounded-2xl sm:rounded-3xl shadow-2xl p-4 sm:p-6 lg:p-8 max-w-7xl w-full max-h-[90vh] overflow-y-auto border border-slate-700/50 relative">
+            <div className="bg-slate-800/80 backdrop-blur-md rounded-2xl sm:rounded-3xl shadow-2xl p-3 sm:p-4 lg:p-6 xl:p-8 max-w-7xl w-full max-h-[95vh] sm:max-h-[90vh] overflow-y-auto border border-slate-700/50 relative">
               <button
-                className="absolute top-3 sm:top-4 right-3 sm:right-4 text-slate-400 hover:text-white z-10"
+                className="absolute top-2 sm:top-3 md:top-4 right-2 sm:right-3 md:right-4 text-slate-400 hover:text-white z-10 p-1 sm:p-2 rounded-full hover:bg-slate-700/40 transition-colors min-w-[32px] min-h-[32px] sm:min-w-[40px] sm:min-h-[40px] flex items-center justify-center"
                 onClick={() => setShowOverlay(false)}
               >
                 <X className="w-5 h-5 sm:w-6 sm:h-6" />

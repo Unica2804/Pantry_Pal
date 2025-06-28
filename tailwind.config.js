@@ -6,6 +6,12 @@ export default {
       screens: {
         'xs': '475px',
       },
+      minHeight: {
+        'touch': '44px', // Minimum touch target size for mobile
+      },
+      minWidth: {
+        'touch': '44px', // Minimum touch target size for mobile
+      },
     },
   },
   plugins: [],

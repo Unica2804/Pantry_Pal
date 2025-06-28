@@ -58,16 +58,16 @@ const RecipeModal: React.FC<RecipeModalProps> = ({
         );
 
   return (
-    <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-stretch justify-center z-50">
-      <div className="bg-slate-800/70 backdrop-blur-md rounded-xl w-full max-w-6xl max-h-[90vh] overflow-y-auto border border-slate-700/50 p-2 sm:p-4">
+    <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-stretch justify-center z-50 p-2 sm:p-4">
+      <div className="bg-slate-800/70 backdrop-blur-md rounded-xl w-full max-w-6xl max-h-[95vh] sm:max-h-[90vh] overflow-y-auto border border-slate-700/50">
         <div className="sticky top-0 bg-slate-800/90 backdrop-blur-md border-b border-slate-700/50 px-3 sm:px-4 lg:px-6 py-3 sm:py-4 flex items-center justify-between gap-2 sm:gap-4 z-10 rounded-t-xl">
-          <h2 className="text-lg sm:text-xl lg:text-2xl font-bold text-white truncate flex-1 pr-2">
+          <h2 className="text-base sm:text-lg md:text-xl lg:text-2xl font-bold text-white truncate flex-1 pr-2">
             {recipe.title}
           </h2>
           <div className="flex items-center gap-1 sm:gap-2 flex-shrink-0">
             <button
               onClick={handleBookmarkClick}
-              className={`p-1.5 sm:p-2 rounded-full transition-all duration-200 overflow-hidden ${
+              className={`p-1.5 sm:p-2 rounded-full transition-all duration-200 overflow-hidden min-w-[36px] min-h-[36px] sm:min-w-[40px] sm:min-h-[40px] flex items-center justify-center ${
                 isBookmarked
                   ? 'bg-yellow-500/80 text-white hover:bg-yellow-600/80 shadow-lg shadow-yellow-500/20'
                   : 'bg-slate-700/40 text-slate-400 hover:bg-slate-600/40 hover:text-yellow-400'
@@ -77,7 +77,7 @@ const RecipeModal: React.FC<RecipeModalProps> = ({
             </button>
             <button
               onClick={onClose}
-              className="p-1.5 sm:p-2 rounded-full transition-colors text-slate-400 hover:bg-slate-700/40 hover:text-white overflow-hidden"
+              className="p-1.5 sm:p-2 rounded-full transition-colors text-slate-400 hover:bg-slate-700/40 hover:text-white overflow-hidden min-w-[36px] min-h-[36px] sm:min-w-[40px] sm:min-h-[40px] flex items-center justify-center"
             >
               <X className="w-5 h-5 sm:w-6 sm:h-6" />
             </button>
@@ -85,7 +85,7 @@ const RecipeModal: React.FC<RecipeModalProps> = ({
         </div>
 
         <div className="px-3 sm:px-4 lg:px-6 pb-4 sm:pb-6 pt-4 sm:pt-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 mb-4 sm:mb-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 mb-4 sm:mb-6">
             <div>
               {recipe.image && !imageError ? (
                 <img
@@ -93,10 +93,10 @@ const RecipeModal: React.FC<RecipeModalProps> = ({
                   alt={recipe.title}
                   onError={handleImageError}
                   loading="lazy"
-                  className="w-full h-48 sm:h-64 object-cover rounded-lg"
+                  className="w-full h-48 sm:h-56 md:h-64 object-cover rounded-lg"
                 />
               ) : (
-                <div className="w-full h-48 sm:h-64 bg-gradient-to-br from-slate-700/50 to-slate-800/50 rounded-lg flex items-center justify-center">
+                <div className="w-full h-48 sm:h-56 md:h-64 bg-gradient-to-br from-slate-700/50 to-slate-800/50 rounded-lg flex items-center justify-center">
                   <div className="text-center">
                     <Target className="w-12 h-12 sm:w-16 sm:h-16 lg:w-20 lg:h-20 text-emerald-400 mx-auto mb-3" />
                     <p className="text-emerald-400 font-medium text-base sm:text-lg">{recipe.category}</p>
@@ -143,7 +143,7 @@ const RecipeModal: React.FC<RecipeModalProps> = ({
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
             <div>
               <h3 className="text-lg sm:text-xl font-bold text-white mb-3 sm:mb-4">Ingredients</h3>
               <ul className="space-y-1.5 sm:space-y-2">
@@ -162,7 +162,7 @@ const RecipeModal: React.FC<RecipeModalProps> = ({
                         <AlertCircle className="w-3 h-3 sm:w-4 sm:h-4 text-orange-400 flex-shrink-0 mt-0.5" />
                       )}
                       <span
-                        className={`capitalize text-xs sm:text-sm leading-relaxed ${
+                        className={`capitalize text-xs sm:text-sm leading-relaxed break-words ${
                           hasIngredient ? 'text-slate-300' : 'text-orange-400'
                         }`}
                       >
@@ -176,7 +176,7 @@ const RecipeModal: React.FC<RecipeModalProps> = ({
               {missingIngredients.length > 0 && (
                 <div className="mt-3 sm:mt-4 p-2.5 sm:p-3 bg-orange-500/15 border border-orange-500/25 rounded-lg">
                   <p className="font-medium text-orange-300 mb-1 text-sm">Missing Ingredients:</p>
-                  <p className="text-xs sm:text-sm text-orange-400">{missingIngredients.join(', ')}</p>
+                  <p className="text-xs sm:text-sm text-orange-400 break-words">{missingIngredients.join(', ')}</p>
                 </div>
               )}
             </div>
@@ -190,7 +190,7 @@ const RecipeModal: React.FC<RecipeModalProps> = ({
                       <span className="flex-shrink-0 w-6 h-6 sm:w-8 sm:h-8 bg-gradient-to-r from-emerald-500 to-teal-600 text-white text-sm sm:text-lg rounded-full flex items-center justify-center font-bold">
                         {index + 1}
                       </span>
-                      <p className="text-slate-300 leading-relaxed text-xs sm:text-sm">{instruction}</p>
+                      <p className="text-slate-300 leading-relaxed text-xs sm:text-sm break-words">{instruction}</p>
                     </li>
                   ))}
                 </ol>

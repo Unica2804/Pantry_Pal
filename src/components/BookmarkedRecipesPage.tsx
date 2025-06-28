@@ -47,30 +47,30 @@ const BookmarkedRecipesPage: React.FC<BookmarkedRecipesPageProps> = ({ setCurren
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-gray-900 to-indigo-900 p-4 sm:p-6 lg:p-8 relative overflow-hidden">
       {/* Ambient Background Effects */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-10 sm:top-20 left-5 sm:left-10 w-48 sm:w-96 h-48 sm:h-96 bg-emerald-500/8 rounded-full blur-3xl animate-pulse"></div>
-        <div className="absolute bottom-10 sm:bottom-20 right-5 sm:right-10 w-40 sm:w-80 h-40 sm:h-80 bg-violet-500/8 rounded-full blur-3xl animate-pulse delay-1000"></div>
-        <div className="absolute top-1/2 left-1/4 w-32 sm:w-64 h-32 sm:h-64 bg-cyan-500/8 rounded-full blur-3xl animate-pulse delay-2000"></div>
-        <div className="absolute top-1/3 right-1/3 w-36 sm:w-72 h-36 sm:h-72 bg-pink-500/6 rounded-full blur-3xl animate-pulse delay-3000"></div>
+        <div className="absolute top-10 sm:top-20 left-5 sm:left-10 w-32 sm:w-48 md:w-96 h-32 sm:h-48 md:h-96 bg-emerald-500/8 rounded-full blur-3xl animate-pulse"></div>
+        <div className="absolute bottom-10 sm:bottom-20 right-5 sm:right-10 w-28 sm:w-40 md:w-80 h-28 sm:h-40 md:h-80 bg-violet-500/8 rounded-full blur-3xl animate-pulse delay-1000"></div>
+        <div className="absolute top-1/2 left-1/4 w-24 sm:w-32 md:w-64 h-24 sm:h-32 md:h-64 bg-cyan-500/8 rounded-full blur-3xl animate-pulse delay-2000"></div>
+        <div className="absolute top-1/3 right-1/3 w-28 sm:w-36 md:w-72 h-28 sm:h-36 md:h-72 bg-pink-500/6 rounded-full blur-3xl animate-pulse delay-3000"></div>
       </div>
 
       <div className="max-w-7xl mx-auto relative z-10">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-6 sm:mb-8 gap-4">
           <button
-            className="flex items-center gap-2 text-emerald-400 hover:text-emerald-300 font-medium transition-colors order-1 sm:order-none"
+            className="flex items-center gap-2 text-emerald-400 hover:text-emerald-300 font-medium transition-colors order-1 sm:order-none min-h-[44px] px-2"
             onClick={() => setCurrentView('pantryPal')}
             aria-label="Back to Pantry Pal"
           >
             <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5" />
             <span className="text-sm sm:text-base">Back to Pantry Pal</span>
           </button>
-          <h1 className="text-2xl sm:text-3xl font-bold text-center flex items-center justify-center text-white order-2 sm:order-none flex-1 sm:flex-none">
-            <Heart className="w-6 h-6 sm:w-8 sm:h-8 text-red-400 mr-2" />
-            <span className="hidden xs:inline">Bookmarked Recipes</span>
-            <span className="xs:hidden">Bookmarks</span>
+          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-center flex items-center justify-center text-white order-2 sm:order-none flex-1 sm:flex-none">
+            <Heart className="w-5 h-5 sm:w-6 sm:h-6 md:w-8 md:h-8 text-red-400 mr-2" />
+            <span className="hidden sm:inline">Bookmarked Recipes</span>
+            <span className="sm:hidden">Bookmarks</span>
           </h1>
           <div className="w-32 hidden sm:block" /> {/* Spacer for alignment */}
         </div>
-        {error && <p className="text-center text-red-400 mb-4 text-sm sm:text-base px-4">{error}</p>}
+        {error && <p className="text-center text-red-400 mb-4 text-sm sm:text-base px-4 break-words">{error}</p>}
         <RecipeGrid
           recipes={recipes}
           availableIngredients={[]}

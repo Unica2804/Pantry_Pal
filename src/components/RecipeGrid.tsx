@@ -97,7 +97,7 @@ const RecipeGrid: React.FC<RecipeGridProps> = ({ recipes, availableIngredients, 
 
   if (filteredRecipes.length === 0) {
     return (
-      <div className="text-center py-8 sm:py-12 bg-slate-800/50 backdrop-blur-sm rounded-xl shadow-lg border border-slate-700/50 mx-4">
+      <div className="text-center py-8 sm:py-12 bg-slate-800/50 backdrop-blur-sm rounded-xl shadow-lg border border-slate-700/50 mx-2 sm:mx-4">
         <AlertTriangle className="w-12 h-12 sm:w-16 sm:h-16 text-amber-400 mx-auto mb-3 sm:mb-4" />
         <h3 className="text-lg sm:text-xl font-semibold text-slate-300 mb-2">No recipes found</h3>
         <p className="text-slate-500 mb-3 sm:mb-4 text-sm sm:text-base px-4">
@@ -125,7 +125,7 @@ const RecipeGrid: React.FC<RecipeGridProps> = ({ recipes, availableIngredients, 
 
   return (
     <>
-      <div className="mb-4 sm:mb-6 px-4 sm:px-0">
+      <div className="mb-4 sm:mb-6 px-2 sm:px-4 md:px-0">
         <h2 className="text-xl sm:text-2xl font-bold text-white mb-2 flex items-center gap-2">
           <ChefHat className="w-6 h-6 sm:w-7 sm:h-7 text-emerald-400" />
           <span>Recipe Matches ({filteredRecipes.length})</span>
@@ -134,7 +134,7 @@ const RecipeGrid: React.FC<RecipeGridProps> = ({ recipes, availableIngredients, 
           These recipes match your available ingredients. Sorted by similarity score.
         </p>
       </div>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 px-4 sm:px-0">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 px-2 sm:px-4 md:px-0">
         {filteredRecipes.map((recipe) => {
           const isBookmarked = bookmarkSet.has(String(recipe.id).trim());
           const isLoading = bookmarkLoading.has(recipe.id);

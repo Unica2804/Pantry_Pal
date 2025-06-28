@@ -39,10 +39,10 @@ const IngredientInput: React.FC<IngredientInputProps> = ({
   return (
     <div className="bg-slate-800/40 backdrop-blur-md rounded-2xl sm:rounded-3xl shadow-lg shadow-slate-900/30 p-4 sm:p-6 mb-6 sm:mb-8 max-w-3xl mx-auto border border-slate-700/40">
       <div className="flex flex-col items-center text-center mb-4 sm:mb-6">
-        <h2 className="text-xl sm:text-2xl font-bold text-white mb-2 flex items-center gap-2">
+        <h2 className="text-lg sm:text-xl md:text-2xl font-bold text-white mb-2 flex items-center gap-2">
           <Search className="w-5 h-5 sm:w-6 sm:h-6 text-emerald-400" />
-          <span className="hidden xs:inline">What ingredients do you have?</span>
-          <span className="xs:hidden">Your Ingredients</span>
+          <span className="hidden sm:inline">What ingredients do you have?</span>
+          <span className="sm:hidden">Your Ingredients</span>
         </h2>
         <p className="text-slate-400 mb-0 max-w-xl text-sm sm:text-base px-2">
           Add your ingredients and we'll find recipes that match what you have available!
@@ -50,7 +50,7 @@ const IngredientInput: React.FC<IngredientInputProps> = ({
       </div>
       
       <form onSubmit={handleSubmit} className="relative mb-3 sm:mb-4">
-        <div className="flex flex-col xs:flex-row gap-2">
+        <div className="flex flex-col sm:flex-row gap-2">
           <input
             ref={inputRef}
             type="text"
@@ -61,10 +61,10 @@ const IngredientInput: React.FC<IngredientInputProps> = ({
           />
           <button
             type="submit"
-            className="bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white px-4 sm:px-6 py-2.5 sm:py-3 rounded-lg transition-colors flex items-center justify-center gap-2 font-medium shadow-lg shadow-emerald-500/20 text-sm sm:text-base whitespace-nowrap"
+            className="bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white px-4 sm:px-6 py-2.5 sm:py-3 rounded-lg transition-colors flex items-center justify-center gap-2 font-medium shadow-lg shadow-emerald-500/20 text-sm sm:text-base whitespace-nowrap min-h-[44px]"
           >
             <Plus className="w-4 h-4 sm:w-5 sm:h-5" />
-            <span className="hidden xs:inline">Add</span>
+            <span>Add</span>
           </button>
         </div>
       </form>
@@ -89,12 +89,12 @@ const IngredientInput: React.FC<IngredientInputProps> = ({
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.8 }}
                     transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                    className="bg-emerald-500/15 text-emerald-300 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full text-xs sm:text-sm flex items-center gap-1.5 sm:gap-2 capitalize border border-emerald-500/25"
+                    className="bg-emerald-500/15 text-emerald-300 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm flex items-center gap-1.5 sm:gap-2 capitalize border border-emerald-500/25 max-w-full"
                   >
-                    <span className="truncate max-w-[120px] sm:max-w-none">{ingredient}</span>
+                    <span className="truncate max-w-[100px] sm:max-w-[150px] md:max-w-none">{ingredient}</span>
                     <button
                       onClick={() => removeIngredient(index)}
-                      className="hover:bg-emerald-500/25 rounded-full p-0.5 transition-colors flex-shrink-0"
+                      className="hover:bg-emerald-500/25 rounded-full p-0.5 transition-colors flex-shrink-0 min-w-[16px] min-h-[16px] flex items-center justify-center"
                     >
                       <X className="w-3 h-3" />
                     </button>
@@ -106,10 +106,9 @@ const IngredientInput: React.FC<IngredientInputProps> = ({
             <div className="flex justify-center pt-2 sm:pt-4">
               <button
                 onClick={onGoClick}
-                className="bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white px-6 sm:px-8 py-3 sm:py-4 rounded-xl font-bold text-base sm:text-lg flex items-center gap-2 sm:gap-3 shadow-lg shadow-emerald-500/20 hover:shadow-emerald-500/30 transition-all duration-300 transform hover:-translate-y-1"
+                className="bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white px-6 sm:px-8 py-3 sm:py-4 rounded-xl font-bold text-base sm:text-lg flex items-center gap-2 sm:gap-3 shadow-lg shadow-emerald-500/20 hover:shadow-emerald-500/30 transition-all duration-300 transform hover:-translate-y-1 min-h-[48px] sm:min-h-[56px]"
               >
-                <span className="hidden xs:inline">Find My Recipes</span>
-                <span className="xs:hidden">Find Recipes</span>
+                <span>Find My Recipes</span>
                 <ArrowRight className="w-5 h-5 sm:w-6 sm:h-6" />
               </button>
             </div>
