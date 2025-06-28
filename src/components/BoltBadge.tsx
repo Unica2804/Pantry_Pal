@@ -26,7 +26,7 @@ const BoltBadge: React.FC = () => {
           <Zap className="w-3 h-3 text-yellow-300" fill="currentColor" />
         </motion.div>
         <span className="hidden sm:inline">Built with</span>
-        <span className="font-bold">Bolt.new</span>
+        <span className="font-bold">bolt.new</span>
         <motion.div
           className="w-1 h-1 bg-green-400 rounded-full"
           animate={{ scale: [1, 1.5, 1], opacity: [1, 0.5, 1] }}
