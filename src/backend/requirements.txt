@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+numpy
+scikit-learn
+sentence-transformers
+pydantic
+torch
+transformers
